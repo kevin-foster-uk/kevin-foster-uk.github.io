@@ -4,6 +4,23 @@
   <h3 class="title-small">{{ .Title }}</h3>
 </div>
 
-    <section>{{ .Content }} </section>
+<section>{{ .Content }}</section>
+
+{{ $posts := where .Site.RegularPages "Section" "posts" }}
+{{ with first 5 $posts.ByDate.Reverse }}
+<div class="py-2 flex flex-col gap-1">
+  <h3 class="title-small">Recent Posts</h3>
+</div>
+
+<section class="flex flex-col gap-10">
+  {{ range . }}
+    {{ partial "list/default" . }}
+  {{ end }}
+</section>
+
+<div>
+  <a class="read-more" href="{{ "posts/" | relURL }}">All posts</a>
+</div>
+{{ end }}
 
 {{ end }}
