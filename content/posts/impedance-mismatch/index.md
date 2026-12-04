@@ -1,6 +1,6 @@
 ---
 title: "The Impedance Mismatch Nobody Fixes: Why We Keep Forcing Documents Into Tables"
-draft: true
+draft: false
 date: 2026-12-04T07:00:00.000Z
 description: "Much application data is naturally a document, yet we model it as tables by habit. Why the default persists, and where the abstraction should live."
 categories:
