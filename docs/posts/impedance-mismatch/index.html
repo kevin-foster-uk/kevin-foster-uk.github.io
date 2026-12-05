@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth dark">
+  <head>
+
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Impedance Mismatch Nobody Fixes: ORMs and the Missing Document Interface</title>
+<meta
+  name="description"
+  content="ORMs give us a consistent interface across SQL databases, but not an equivalent one for documents. Where should that abstraction live?"
+/>
+<link rel="canonical" href="https://www.kevfoster.co.uk/posts/impedance-mismatch/" />
+<link rel="robots" href="/robots.txt" />
+
+<link rel="icon" type="image/x-icon" href="/icons/favicon.ico" />
+
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {'analytics_storage': 'denied'});
+</script>
+
+
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({ tex2jax: { inlineMath: [['$','$'], ['\\(','\\)']] } });</script>
+
+<link rel="stylesheet" href="https://www.kevfoster.co.uk/css/app.min.b4160cf32a436fd8d53214a1bd9633d10bd7a5d9ae4d1637c20d48acf07716fd.css" /><style>
+
+
+ 
+.mermaid text,
+.mermaid tspan,
+.mermaid .label,
+.mermaid .nodeLabel,
+.mermaid .edgeLabel,
+.mermaid .clusterLabel,
+.mermaid .label text,
+.mermaid [class*="Label"] {
+  font-size: 18px !important;
+  font-family: Arial, sans-serif !important;
+}
+
+ 
+.mermaid .flowchart-label text,
+.mermaid .sequence-diagram text,
+.mermaid .classDiagram-label text,
+.mermaid .stateDiagram-label text {
+  font-size: 18px !important;
+}
+
+.mermaid .label {
+  text-align: center !important;
+  dominant-baseline: middle !important;
+  text-anchor: middle !important;
+}
+</style></head>
+
+  <body class="max-w-screen-md mx-auto px-2.5">
+    <div class="header">
+      <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+   
+
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+  <a href="https://www.kevfoster.co.uk/">
+    <img
+      srcset="/img/profile-picture_hu10090986920638988592.jpg 80w"
+      src="/img/profile-picture.jpg"
+      width="272"
+      height="296"
+      alt="Kevin Foster"
+    />
+  </a>
+</div>
+
+  
+  <div class="flex flex-col gap-5">
+    <a href="https://www.kevfoster.co.uk/">
+  <h1 id="site-title">Kevin Foster</h1>
+</a>
+ 
+    <nav>
+  <ul>
+     
+    
+    <li>
+      <a href="/" class="">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/about" class="">
+        About me
+      </a>
+    </li>
+    
+    <li>
+      <a href="/categories" class="">
+        Categories
+      </a>
+    </li>
+    
+    <li>
+      <a href="/tags" class="">
+        Tags
+      </a>
+    </li>
+    
+    <li>
+      <a href="/recommendations" class="">
+        Recommendations
+      </a>
+    </li>
+    
+    <li>
+      <a href="/privacy" class="">
+        Privacy
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+  </div>
+</header>
+
+      <button class="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme" onclick="toggleTheme()">
+  <span class="theme-icon light"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+</svg> </span>
+  <span class="theme-icon dark"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+</svg> </span>
+</button>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const theme = localStorage.getItem('theme');
+
+    if (!theme || theme === 'light') {
+      setTheme('light');
+    } else {
+      setTheme(theme);
+    }
+  });
+
+  function setTheme(theme) {
+    const html = document.querySelector('html');
+    localStorage.setItem('theme', theme);
+
+    if (theme === 'light') {
+      if (html.classList.contains('dark')) {
+        document.querySelector('html').classList.remove('dark');
+      }
+
+      document.querySelector('.theme-icon.light').style.display = 'none';
+      document.querySelector('.theme-icon.dark').style.display = 'block';
+    } else {
+      if (!html.classList.contains('dark')) {
+        document.querySelector('html').classList.add('dark');
+      }
+
+      document.querySelector('.theme-icon.dark').style.display = 'none';
+      document.querySelector('.theme-icon.light').style.display = 'block';
+    }
+  }
+
+  function toggleTheme() {
+    const theme = localStorage.getItem('theme');
+
+    if (theme === 'light') {
+      setTheme('dark');
+    } else {
+      setTheme('light');
+    }
+  }
+</script>
+    </div>
+
+    <main id="content">
+
+<article class="flex flex-col gap-10">
+  <header class="flex flex-col gap-2">
+    <h2 class="title-large">The Impedance Mismatch Nobody Fixes: ORMs and the Missing Document Interface</h2>
+
+    <div class="meta">
+      
+      <time datetime="2026-12-04 07:00:00 &#43;0000 UTC" title='Fri, Dec 4, 2026, 7:00 AM UTC'>
+        04/12/2026
+      </time>
+
+      
+       —
+        
+          <a class="categories" href="/categories/software-dev/" alt="Software Dev">
+            Software Dev
+          </a>
+        
+      
+    </div>
+  </header>
+
+  
+
+  <section><p>Data modelling sits between two pressures. One comes from how the application uses the data: a profile, a catalogue entry, an order with its line items are read and written as self-contained units, and their natural shape is nested. The other comes from how the data is stored: in a relational database, that pushes towards normalisation into tables, keys and join tables, whereas a document database lets us store data closer to how it is used.</p>
+<p>Both are legitimate, but we often don&rsquo;t weigh them: we start with a relational database and an ORM already in mind. When the application then wants a document, you write mapping code to create a document from table data and more mapping code to do the reverse.</p>
+<p>One of the main jobs of an ORM is to give you a consistent interface across different SQL databases. Many of those databases can now store and query JSON, but the libraries haven&rsquo;t done the same job for documents. What you should be able to do is model documents on any database that can store and query JSON; instead, how much you can do, and how you write it, depends on the database underneath.</p>
+<h2 id="the-default-isnt-chosen-its-inherited">The default isn&rsquo;t chosen, it&rsquo;s inherited</h2>
+<p>This is my observation rather than survey data: developers often don&rsquo;t even think about it. They immediately start modelling their data as tables, even for naturally nested data such as content, catalogues, user profiles and configuration. That&rsquo;s familiarity at work, not fit.</p>
+<h2 id="the-illusion-of-document-support">The illusion of document support</h2>
+<p>Look at how mainstream libraries handle documents. MySQL and PostgreSQL can both store and query JSON, but a library&rsquo;s document features don&rsquo;t necessarily follow you there.</p>
+<p><strong>Laravel</strong></p>
+<ul>
+<li>With MongoDB, you can filter on a nested field with dot notation (<code>where('imdb.rating', '&gt;', 9)</code>), update it, and push onto an array.</li>
+<li>With MySQL or PostgreSQL, you can still filter and update JSON, but you write the path differently (<code>imdb-&gt;rating</code>).</li>
+<li>For those two, its documentation offers no equivalent for pushing onto an array or for indexing a JSON path from the schema builder.</li>
+</ul>
+<p><strong>Sails.js</strong></p>
+<ul>
+<li>Its Waterline ORM offers a query language &ldquo;loosely based on the criteria used in MongoDB&rdquo;.</li>
+<li>Its documentation says the MongoDB adapter supports queries against JSON attributes.</li>
+<li>For PostgreSQL, the same page tells you to send a native query, even though the adapter stores those attributes in a JSON column.</li>
+</ul>
+<p><strong>Prisma</strong></p>
+<ul>
+<li>It <a href="https://www.prisma.io/docs/orm/prisma-client/special-fields-and-types/working-with-json-fields">filters inside JSON</a> on both PostgreSQL and MySQL, but the path is written <code>[&quot;petName&quot;]</code> on one and <code>&quot;$.petName&quot;</code> on the other.</li>
+<li>Its <a href="https://www.prisma.io/docs/orm/prisma-client/special-fields-and-types/composite-types">composite types</a>, which model embedded documents properly, are &ldquo;only available with MongoDB&rdquo;.</li>
+</ul>
+<p>The databases are capable, but the libraries don&rsquo;t provide a consistent interface to them. Choose a relational database and you&rsquo;re largely back to a relational model with JSON attached.</p>
+<p>You can go a long way with PostgreSQL&rsquo;s <code>jsonb</code> or MySQL&rsquo;s JSON type if you&rsquo;re prepared to write SQL for a particular database. But the operators and indexing techniques differ between the two, so what the library doesn&rsquo;t cover becomes raw queries and hand-written migrations, and the mapping work you hoped to avoid comes back in a different form.</p>
+<h2 id="where-the-abstraction-should-live">Where the abstraction should live</h2>
+<p>If a database can store and query JSON, I should be able to model documents on it: define their structure, including nested fields, and how they relate to each other, in the same way whichever database is underneath.</p>
+<p>In the libraries I&rsquo;ve looked at, it&rsquo;s one or the other. You get tables and relations on a SQL database, or document features tied to a document database. None of them gives you document modelling that carries across both.</p>
+<p>A library could handle that modelling itself, above the database. It couldn&rsquo;t make everything identical. Indexes and specialised query operators differ between databases, and a library should say where those differences are.</p>
+<h2 id="the-case-for-documents">The case for documents</h2>
+<p>A document keeps data in the shape the application uses it. An order and its line items can be read and written as one thing, without joining tables on the way out or splitting the object apart on the way in. That means less mapping code. It can help performance too: data stored in a shape close to how the application consumes it needs less joining and mapping at read time.</p>
+<p>A change to a single document can be saved in one atomic write. Records of the same kind can also differ where they need to: a book and a television in the same catalogue can each have their own attributes, without a column or a table for every variation.</p>
+<h2 id="the-case-for-relational">The case for relational</h2>
+<p>It is often easier to re-shape relational data, mainly because many mature tools exist for it and developers are comfortable doing it. Re-shaping document data often involves modifying the data itself, which is more complicated but can be done with care. Document databases are also less forgiving of careless modelling, so more of the discipline has to come from you.</p>
+<h2 id="make-the-choice">Make the choice</h2>
+<p>This is not an argument that document databases should replace relational ones. Many systems will still come out relational, and some will use both. What matters is that someone chose, and a fair choice needs document modelling to be as well supported as tables.</p>
+<p><em>I&rsquo;ve been working on a document-first library, <a href="https://github.com/datacapy/datacapy">Datacapy</a>, that tries to draw this line. In the next article I&rsquo;ll show how it does it, and where it falls short.</em></p>
+</section>
+
+  
+    
+  
+
+    
+  
+
+
+  <footer>
+    
+      <div class="pb-14 taxonomy-list tags-list">
+      
+        <a href="/tags/software-dev/" alt="Software Dev">
+          Software Dev
+        </a>
+      
+      </div>
+    
+  </footer>
+</article>
+
+
+    </main>
+
+    <footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1">
+  © 2026 —
+  <a href="https://www.kevfoster.co.uk/">Kevin Foster</a> 
+  <span class="font-normal">with</span>
+  <a
+    href="https://github.com/nixentric/Lowkey-Hugo-Theme"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lowkey
+  </a>
+</div>
+
+    <div class="order-1 sm:order-2">
+  <ul class="flex sm:justify-end gap-5">
+    
+    
+    <li>    
+      <a href="https://github.com/kevin-foster-uk" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+</footer>
+<div id="cookie-banner" style="display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:720px;z-index:999;background:#1e293b;border:1px solid #334155;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.5);padding:16px 20px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+    <p style="margin:0;flex:1;min-width:200px;font-size:13px;line-height:1.5;color:#cbd5e1;">
+      This site uses Google Analytics to understand how visitors use it — no data is collected without your consent.
+      <a href="/privacy" style="color:#94a3b8;text-decoration:underline;">Privacy Policy</a>
+    </p>
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <button id="cookie-accept" style="padding:8px 18px;background:#f8fafc;color:#0f172a;font-size:13px;font-weight:600;border:none;border-radius:8px;cursor:pointer;">Accept</button>
+      <button id="cookie-decline" style="padding:8px 18px;background:transparent;color:#94a3b8;font-size:13px;font-weight:600;border:1px solid #475569;border-radius:8px;cursor:pointer;">Decline</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var GA_ID = 'G-9TGS0VBVHS';
+
+  function loadGA() {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+  }
+
+  var consent = localStorage.getItem('ga-consent');
+
+  if (consent === 'accepted') {
+    loadGA();
+    return;
+  }
+
+  if (consent === 'declined') {
+    return;
+  }
+
+  var banner = document.getElementById('cookie-banner');
+  banner.style.display = 'block';
+
+  document.getElementById('cookie-accept').addEventListener('click', function () {
+    localStorage.setItem('ga-consent', 'accepted');
+    banner.style.display = 'none';
+    loadGA();
+  });
+
+  document.getElementById('cookie-decline').addEventListener('click', function () {
+    localStorage.setItem('ga-consent', 'declined');
+    banner.style.display = 'none';
+  });
+})();
+</script>
+
+</body>
+</html>
