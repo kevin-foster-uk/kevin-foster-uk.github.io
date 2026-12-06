@@ -1,6 +1,8 @@
 - title: Languages & Frontend
-  items: [JavaScript, TypeScript, React, React Native, NodeJS, PHP, HTML, CSS / SCSS]
+  items: [JavaScript, TypeScript, React, React Native, NodeJS, Express, PHP, Laravel, Zend, HTML, CSS / SCSS]
 - title: Data & Infrastructure
-  items: [MongoDB, MySQL, Linux, Docker, Kubernetes, Ansible, Infrastructure as Code]
+  items: [MongoDB, MySQL, REST API Design, Linux, Nginx, Docker, Kubernetes, Helm, AWS, Azure, Google Cloud, DigitalOcean]
 - title: Engineering Practice
-  items: [OOP / SOLID, Immutability & Pure Functions, Unit Testing, Git]
+  items: [OOP / SOLID, Immutability & Pure Functions, Unit Testing, Jest, PHPUnit, Git, Sentry, Code Review, Hiring & Mentoring]
+- title: AI
+  items: [LLM Agents]
