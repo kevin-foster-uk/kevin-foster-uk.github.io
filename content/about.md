@@ -16,16 +16,4 @@ My passion for systems extends beyond code. I'm a music enthusiast and hobbyist 
 
 ### Knowledge & Skills
 
-- Javascript / TypeScript
-- React / React Native
-- Document Database (MongoDB)
-- NodeJS
-- OOP / SOLID principles
-- Immutability and pure functions
-- Unit Testing
-- Version Control (Git)
-- PHP / MySQL
-- Linux
-- Containers (Docker)
-- Infrastructure as Code (Ansible, Docker, Kubernetes, ...)
-- XHTML/CSS/SCSS
+{{< skills >}}

@@ -1,0 +1,6 @@
+- title: Languages & Frontend
+  items: [JavaScript, TypeScript, React, React Native, NodeJS, PHP, HTML, CSS / SCSS]
+- title: Data & Infrastructure
+  items: [MongoDB, MySQL, Linux, Docker, Kubernetes, Ansible, Infrastructure as Code]
+- title: Engineering Practice
+  items: [OOP / SOLID, Immutability & Pure Functions, Unit Testing, Git]

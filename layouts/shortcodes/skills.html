@@ -1,0 +1,10 @@
+<div class="skills">
+  {{ range site.Data.skills }}
+  <div class="skills-group">
+    <h4 class="skills-title">{{ .title }}</h4>
+    <ul class="skills-list">
+      {{ range .items }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  </div>
+  {{ end }}
+</div>
