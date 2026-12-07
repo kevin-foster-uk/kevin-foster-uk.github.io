@@ -5,7 +5,7 @@ description: "Learn more about me and my work"
 type: "page"
 ---
 
-I'm a senior full-stack software developer based in Wallasey, Merseyside, with 20+ years of experience building and running web platforms, from e-commerce and CRM systems to survey software used at scale. I'm strongest in TypeScript, Node.js and React, with hands-on Docker and Kubernetes experience. In my work I aim to focus on maintainability and applying proven software engineering principles.
+I'm a software developer based in Wallasey, Merseyside, UK, with 20+ years of experience building and running web platforms, from e-commerce and CRM systems to survey software used at scale. I'm strongest in TypeScript, Node.js and React, with hands-on Docker and Kubernetes experience. In my work I aim to focus on maintainability and applying proven software engineering principles.
 
 I value the strength of effective team collaboration. I've learned that the overall quality and cohesion of a team far outweighs the brilliance of any individual contributor. A high-trust environment, where team members feel supported, is essential for building motivated and productive teams.
 
