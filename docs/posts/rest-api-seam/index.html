@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth dark">
+  <head>
+
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Seam That Held: Decoupling a Legacy Codebase Without a Rewrite</title>
+<meta
+  name="description"
+  content="When a full refactor was off the table, a new REST API gave us a clean edge to build against, and a way to improve the legacy codebase one piece at a time."
+/>
+<link rel="canonical" href="https://www.kevfoster.co.uk/posts/rest-api-seam/" />
+<link rel="robots" href="/robots.txt" />
+
+<link rel="icon" type="image/x-icon" href="/icons/favicon.ico" />
+
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {'analytics_storage': 'denied'});
+</script>
+
+
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({ tex2jax: { inlineMath: [['$','$'], ['\\(','\\)']] } });</script>
+
+<link rel="stylesheet" href="https://www.kevfoster.co.uk/css/app.min.b4160cf32a436fd8d53214a1bd9633d10bd7a5d9ae4d1637c20d48acf07716fd.css" /><style>
+.skills { display: grid; gap: 1.25rem; margin-top: 1rem; }
+.skills-group { padding-left: 1rem; border-left: 3px solid currentColor; border-left-color: rgba(128,128,128,.4); }
+.skills-title { margin: 0 0 .5rem; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.skills-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.skills-list li { margin: 0; padding: .25rem .75rem; font-size: .9rem; border: 1px solid rgba(128,128,128,.45); border-radius: 999px; background: rgba(128,128,128,.1); transition: background .15s, border-color .15s; }
+.skills-list li::before { content: none; }
+.skills-list li:hover { background: rgba(128,128,128,.22); border-color: rgba(128,128,128,.8); }
+
+
+ 
+.mermaid text,
+.mermaid tspan,
+.mermaid .label,
+.mermaid .nodeLabel,
+.mermaid .edgeLabel,
+.mermaid .clusterLabel,
+.mermaid .label text,
+.mermaid [class*="Label"] {
+  font-size: 18px !important;
+  font-family: Arial, sans-serif !important;
+}
+
+ 
+.mermaid .flowchart-label text,
+.mermaid .sequence-diagram text,
+.mermaid .classDiagram-label text,
+.mermaid .stateDiagram-label text {
+  font-size: 18px !important;
+}
+
+.mermaid .label {
+  text-align: center !important;
+  dominant-baseline: middle !important;
+  text-anchor: middle !important;
+}
+</style></head>
+
+  <body class="max-w-screen-md mx-auto px-2.5">
+    <div class="header">
+      <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+   
+
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+  <a href="https://www.kevfoster.co.uk/">
+    <img
+      srcset="/img/profile-picture_hu10090986920638988592.jpg 80w"
+      src="/img/profile-picture.jpg"
+      width="272"
+      height="296"
+      alt="Kevin Foster"
+    />
+  </a>
+</div>
+
+  
+  <div class="flex flex-col gap-5">
+    <a href="https://www.kevfoster.co.uk/">
+  <h1 id="site-title">Kevin Foster</h1>
+</a>
+ 
+    <nav>
+  <ul>
+     
+    
+    <li>
+      <a href="/" class="">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/about" class="">
+        About me
+      </a>
+    </li>
+    
+    <li>
+      <a href="/categories" class="">
+        Categories
+      </a>
+    </li>
+    
+    <li>
+      <a href="/tags" class="">
+        Tags
+      </a>
+    </li>
+    
+    <li>
+      <a href="/recommendations" class="">
+        Recommendations
+      </a>
+    </li>
+    
+    <li>
+      <a href="/privacy" class="">
+        Privacy
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+  </div>
+</header>
+
+      <button class="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme" onclick="toggleTheme()">
+  <span class="theme-icon light"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+</svg> </span>
+  <span class="theme-icon dark"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+</svg> </span>
+</button>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const theme = localStorage.getItem('theme');
+
+    if (!theme || theme === 'light') {
+      setTheme('light');
+    } else {
+      setTheme(theme);
+    }
+  });
+
+  function setTheme(theme) {
+    const html = document.querySelector('html');
+    localStorage.setItem('theme', theme);
+
+    if (theme === 'light') {
+      if (html.classList.contains('dark')) {
+        document.querySelector('html').classList.remove('dark');
+      }
+
+      document.querySelector('.theme-icon.light').style.display = 'none';
+      document.querySelector('.theme-icon.dark').style.display = 'block';
+    } else {
+      if (!html.classList.contains('dark')) {
+        document.querySelector('html').classList.add('dark');
+      }
+
+      document.querySelector('.theme-icon.dark').style.display = 'none';
+      document.querySelector('.theme-icon.light').style.display = 'block';
+    }
+  }
+
+  function toggleTheme() {
+    const theme = localStorage.getItem('theme');
+
+    if (theme === 'light') {
+      setTheme('dark');
+    } else {
+      setTheme('light');
+    }
+  }
+</script>
+    </div>
+
+    <main id="content">
+
+<article class="flex flex-col gap-10">
+  <header class="flex flex-col gap-2">
+    <h2 class="title-large">The Seam That Held: Decoupling a Legacy Codebase Without a Rewrite</h2>
+
+    <div class="meta">
+      
+      <time datetime="2026-12-29 09:00:00 &#43;0000 UTC" title='Tue, Dec 29, 2026, 9:00 AM UTC'>
+        29/12/2026
+      </time>
+
+      
+       —
+        
+          <a class="categories" href="/categories/software-dev/" alt="Software Dev">
+            Software Dev
+          </a>
+        
+          <a class="categories" href="/categories/php/" alt="PHP">
+            PHP
+          </a>
+        
+          <a class="categories" href="/categories/teams/" alt="Teams">
+            Teams
+          </a>
+        
+      
+    </div>
+  </header>
+
+  
+
+  <section><p>Long-lived codebases are easy to criticise and much harder to change when you have a product to ship and a team to keep productive. This is the story of how we made room for new work at LimeSurvey without demanding a rewrite.</p>
+<p>We needed a REST API to sit alongside a new React-based survey editor. Building the editor directly on the existing code would have tied it closely to the way the application had grown, so the API had to do more than expose endpoints. It had to act as a seam: a place where new code could meet old code without inheriting all of its constraints.</p>
+<p>This is how we did it, and what I would take from it.</p>
+<h2 id="the-starting-point">The Starting Point</h2>
+<p>Like most long-lived products, the codebase carried the marks of many years of changes. &ldquo;Library&rdquo; files accessed global application scope directly, calling Yii&rsquo;s <code>App()</code>. Active Record classes called Service classes. Naming conventions had grown inconsistent over time: the same names were often written with underscores in one place and camel case in another. Booleans were sometimes <code>1</code> and <code>0</code>, sometimes <code>Y</code> and <code>N</code>.</p>
+<p>The bigger challenge was feedback. Most application logic was not covered by isolated unit tests. There was a policy aimed at covering important functionality with tests, but the setup was hard to manage and clunky. In practice the suite was slow and flaky to rely on, which made changes harder to verify with confidence.</p>
+<p>I wrote a plan to refactor the entire codebase and resolve these issues properly. It never gained traction, which was understandable: our priority at that moment was to ship a better end-user experience, and the refactor would not have delivered that. Instead, we settled on a compromise: build the REST API as the first phase of a longer, incremental move towards a more maintainable codebase. In hindsight, that compromise was the right size.</p>
+<h2 id="the-team-and-my-role">The Team and My Role</h2>
+<p>We were the React survey editor team: four developers, including myself. I played a central role in shaping the editor&rsquo;s architecture and high-level design, and implemented the REST API from scratch, which also involved identifying problem areas, writing documentation, and onboarding team members as the work expanded. The editor was a shared team effort, with the API as the contract between backend and front end.</p>
+<p>We could not stop the world and fix everything first, so the design had to let us make progress safely while the team kept delivering.</p>
+<h2 id="command-objects-as-the-seam">Command Objects as the Seam</h2>
+<p>We took a multi-phase approach: implement only the functionality the REST API needed immediately as command objects, and leave further refactoring for future phases. Trying to solve everything at once would have been an enormous, risky project. This was also before AI coding agents made large-scale mechanical refactoring cheap, so every change had to be deliberate.</p>
+<p>The central idea was to introduce <strong>command objects</strong>. The pattern was already used in LimeSurvey&rsquo;s existing RPC API, but we inverted its purpose. There, command objects provided reusable API code. We used them to provide reusable <em>application</em> code: each piece of functionality that the REST API needed was implemented as a command object that both the core application and the new REST API could consume. That avoided duplicating logic and meant the two sides did not drift apart.</p>
+<p>The command objects followed stricter standards than the surrounding code: they were fully covered by unit tests and never reached out to global state directly. Instead, their dependencies were injected into the command. That often meant refactoring existing dependencies to make them injectable in the first place, but once injected they gave us a testable boundary: some dependencies still accessed global state internally, yet the command object could now be unit tested without needing to care about what happened behind them.</p>
+<p>That was the key. We did not have to refactor the whole codebase to start getting value. We only had to make the edge clean enough for the new code, and testable enough to trust.</p>
+<h2 id="consistent-data-at-the-boundary">Consistent Data at the Boundary</h2>
+<p>Parts of the legacy system used different data structures and naming conventions. To keep those differences out of the API, we defined the data structures the REST API would provide, then used input and output transformers to convert to and from those consistent external structures and the internal ones.</p>
+<p>The API was a plain, predictable interface. Conventions differed across parts of the system; the API&rsquo;s contract did not.</p>
+<h2 id="what-changed-and-what-i-took-away">What Changed and What I Took Away</h2>
+<p>The result was a well-defined REST API with a consistent interface, covered by unit tests. That gave us the confidence to build the React-based survey editor on top of it. The rest of the team could build the editor against the API&rsquo;s contract rather than working around the legacy codebase&rsquo;s inconsistencies for every new endpoint.</p>
+<p>The legacy codebase remained, and some dependencies still accessed global state internally. The old application carried on much as before, and the compromise was real.</p>
+<p>But the seam held. It gave us a stable edge to build on, a place to add tests and a clear direction for future improvements. A large refactor that would have been hard to justify became a series of changes that could be made and reviewed one at a time.</p>
+<p>What I took away:</p>
+<ol>
+<li><strong>A seam is often more useful than a plan.</strong> The full refactor addressed real problems but was the wrong shape for the business. A boundary where new code can be clean and tested creates value now, without waiting for permission to fix everything.</li>
+<li><strong>Test at the seam, not everywhere at once.</strong> You do not need a perfect codebase to get reliable tests. You need a boundary small enough to isolate and trust.</li>
+<li><strong>Do not let the legacy design leak into the new design.</strong> Defining consistent external data structures and transforming at the edge stopped the old inconsistencies from spreading into the new API.</li>
+</ol>
+<p>If you are facing a codebase that could use a rewrite, and a business that cannot justify one, look for the seam.</p>
+</section>
+
+  
+    
+  
+
+    
+  
+
+
+  <footer>
+    
+      <div class="pb-14 taxonomy-list tags-list">
+      
+        <a href="/tags/software-dev/" alt="Software Dev">
+          Software Dev
+        </a>
+      
+        <a href="/tags/php/" alt="PHP">
+          PHP
+        </a>
+      
+        <a href="/tags/rest-api/" alt="REST API">
+          REST API
+        </a>
+      
+        <a href="/tags/legacy-code/" alt="Legacy Code">
+          Legacy Code
+        </a>
+      
+        <a href="/tags/refactoring/" alt="Refactoring">
+          Refactoring
+        </a>
+      
+      </div>
+    
+  </footer>
+</article>
+
+
+    </main>
+
+    <footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1">
+  © 2026 —
+  <a href="https://www.kevfoster.co.uk/">Kevin Foster</a> 
+  <span class="font-normal">with</span>
+  <a
+    href="https://github.com/nixentric/Lowkey-Hugo-Theme"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lowkey
+  </a>
+</div>
+
+    <div class="order-1 sm:order-2">
+  <ul class="flex sm:justify-end gap-5">
+    
+    
+    <li>    
+      <a href="https://www.linkedin.com/in/kevin-f-79841718/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+    </li>
+    
+    <li>    
+      <a href="https://github.com/kevin-foster-uk" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+</footer>
+<div id="cookie-banner" style="display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:720px;z-index:999;background:#1e293b;border:1px solid #334155;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.5);padding:16px 20px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+    <p style="margin:0;flex:1;min-width:200px;font-size:13px;line-height:1.5;color:#cbd5e1;">
+      This site uses Google Analytics to understand how visitors use it — no data is collected without your consent.
+      <a href="/privacy" style="color:#94a3b8;text-decoration:underline;">Privacy Policy</a>
+    </p>
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <button id="cookie-accept" style="padding:8px 18px;background:#f8fafc;color:#0f172a;font-size:13px;font-weight:600;border:none;border-radius:8px;cursor:pointer;">Accept</button>
+      <button id="cookie-decline" style="padding:8px 18px;background:transparent;color:#94a3b8;font-size:13px;font-weight:600;border:1px solid #475569;border-radius:8px;cursor:pointer;">Decline</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var GA_ID = 'G-9TGS0VBVHS';
+
+  function loadGA() {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+  }
+
+  var consent = localStorage.getItem('ga-consent');
+
+  if (consent === 'accepted') {
+    loadGA();
+    return;
+  }
+
+  if (consent === 'declined') {
+    return;
+  }
+
+  var banner = document.getElementById('cookie-banner');
+  banner.style.display = 'block';
+
+  document.getElementById('cookie-accept').addEventListener('click', function () {
+    localStorage.setItem('ga-consent', 'accepted');
+    banner.style.display = 'none';
+    loadGA();
+  });
+
+  document.getElementById('cookie-decline').addEventListener('click', function () {
+    localStorage.setItem('ga-consent', 'declined');
+    banner.style.display = 'none';
+  });
+})();
+</script>
+
+</body>
+</html>

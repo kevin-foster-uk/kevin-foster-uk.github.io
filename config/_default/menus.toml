@@ -39,6 +39,12 @@
 # Social Media Configuration
 
 [[social]]
+    identifier = "linkedin"
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/kevin-f-79841718/"
+    weight = 2
+
+[[social]]
     identifier = "github"
     name = "GitHub"
     url = "https://github.com/kevin-foster-uk"

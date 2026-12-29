@@ -3,22 +3,43 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.kevfoster.co.uk/categories/</loc>
-    <lastmod>2026-12-04T07:00:00+00:00</lastmod>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://www.kevfoster.co.uk/</loc>
-    <lastmod>2026-12-04T07:00:00+00:00</lastmod>
+    <loc>https://www.kevfoster.co.uk/tags/legacy-code/</loc>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/tags/php/</loc>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/categories/php/</loc>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/posts/</loc>
-    <lastmod>2026-12-04T07:00:00+00:00</lastmod>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/tags/refactoring/</loc>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/tags/rest-api/</loc>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/tags/software-dev/</loc>
-    <lastmod>2026-12-04T07:00:00+00:00</lastmod>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/categories/software-dev/</loc>
-    <lastmod>2026-12-04T07:00:00+00:00</lastmod>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/</loc>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/tags/</loc>
-    <lastmod>2026-12-04T07:00:00+00:00</lastmod>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/categories/teams/</loc>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/posts/rest-api-seam/</loc>
+    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/posts/impedance-mismatch/</loc>
     <lastmod>2026-12-04T07:00:00+00:00</lastmod>
@@ -45,12 +66,6 @@
     <lastmod>2026-05-16T06:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/tags/hacking/</loc>
-    <lastmod>2026-05-16T06:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kevfoster.co.uk/tags/php/</loc>
-    <lastmod>2026-05-16T06:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kevfoster.co.uk/categories/php/</loc>
     <lastmod>2026-05-16T06:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/posts/slop-factory/</loc>
@@ -105,9 +120,6 @@
     <lastmod>2025-09-09T18:22:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/tags/teams/</loc>
-    <lastmod>2025-09-09T18:22:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kevfoster.co.uk/categories/teams/</loc>
     <lastmod>2025-09-09T18:22:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/posts/software-teams-that-thrive/</loc>

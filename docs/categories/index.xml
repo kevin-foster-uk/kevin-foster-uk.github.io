@@ -7,13 +7,27 @@
     <generator>Hugo</generator>
     <language>en-GB</language>
     <copyright>{year}</copyright>
-    <lastBuildDate>Fri, 04 Dec 2026 07:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0000</lastBuildDate>
     <atom:link href="https://www.kevfoster.co.uk/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>PHP</title>
+      <link>https://www.kevfoster.co.uk/categories/php/</link>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <guid>https://www.kevfoster.co.uk/categories/php/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Software Dev</title>
       <link>https://www.kevfoster.co.uk/categories/software-dev/</link>
-      <pubDate>Fri, 04 Dec 2026 07:00:00 +0000</pubDate>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
       <guid>https://www.kevfoster.co.uk/categories/software-dev/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Teams</title>
+      <link>https://www.kevfoster.co.uk/categories/teams/</link>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <guid>https://www.kevfoster.co.uk/categories/teams/</guid>
       <description></description>
     </item>
     <item>
@@ -28,13 +42,6 @@
       <link>https://www.kevfoster.co.uk/categories/company-culture/</link>
       <pubDate>Sat, 16 May 2026 06:00:00 +0000</pubDate>
       <guid>https://www.kevfoster.co.uk/categories/company-culture/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>PHP</title>
-      <link>https://www.kevfoster.co.uk/categories/php/</link>
-      <pubDate>Sat, 16 May 2026 06:00:00 +0000</pubDate>
-      <guid>https://www.kevfoster.co.uk/categories/php/</guid>
       <description></description>
     </item>
     <item>
@@ -70,13 +77,6 @@
       <link>https://www.kevfoster.co.uk/categories/autism/</link>
       <pubDate>Wed, 10 Sep 2025 11:43:00 +0000</pubDate>
       <guid>https://www.kevfoster.co.uk/categories/autism/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Teams</title>
-      <link>https://www.kevfoster.co.uk/categories/teams/</link>
-      <pubDate>Tue, 09 Sep 2025 18:22:00 +0000</pubDate>
-      <guid>https://www.kevfoster.co.uk/categories/teams/</guid>
       <description></description>
     </item>
     <item>

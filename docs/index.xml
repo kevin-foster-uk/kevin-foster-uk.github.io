@@ -1,14 +1,21 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Hey There! on Kevin Foster</title>
+    <title>Software Developer on Kevin Foster</title>
     <link>https://www.kevfoster.co.uk/</link>
-    <description>Recent content in Hey There! on Kevin Foster</description>
+    <description>Recent content in Software Developer on Kevin Foster</description>
     <generator>Hugo</generator>
     <language>en-GB</language>
     <copyright>{year}</copyright>
-    <lastBuildDate>Fri, 04 Dec 2026 07:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0000</lastBuildDate>
     <atom:link href="https://www.kevfoster.co.uk/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Seam That Held: Decoupling a Legacy Codebase Without a Rewrite</title>
+      <link>https://www.kevfoster.co.uk/posts/rest-api-seam/</link>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <guid>https://www.kevfoster.co.uk/posts/rest-api-seam/</guid>
+      <description>Long-lived codebases are easy to criticise and much harder to change when you have a product to ship and a team to keep productive.</description>
+    </item>
     <item>
       <title>The Impedance Mismatch Nobody Fixes: ORMs and the Missing Document Interface</title>
       <link>https://www.kevfoster.co.uk/posts/impedance-mismatch/</link>
