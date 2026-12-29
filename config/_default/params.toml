@@ -2,7 +2,7 @@
 isSinglePage = true
 
 # Meta Config
-description = "Kevin Foster — software developer with 20+ years of experience building and running web platforms in TypeScript, Node.js and React."
+description = "Kevin Foster, software developer with 20+ years of experience building and running web platforms in TypeScript, Node.js and React."
 
 # Header Configuration
 avatar = "img/profile-picture.jpg"

@@ -9,12 +9,12 @@ This site is operated by Kevin Foster (kevin.foster.uk@gmail.com). If you have a
 
 ## What data is collected and why
 
-This site uses **Google Analytics 4** to understand how visitors use it — which pages are read, how long sessions last, and where visitors come from (country/region). This helps improve the content.
+This site uses **Google Analytics 4** to understand how visitors use it: which pages are read, how long sessions last, and where visitors come from (country/region). This helps improve the content.
 
 Google Analytics collects:
 
 - Pages visited and time spent
-- Approximate location (country and region — not city or street level)
+- Approximate location (country and region, not city or street level)
 - Device type, operating system, and browser
 - Referring website
 

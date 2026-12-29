@@ -11,7 +11,7 @@
       </time>
 
       {{/* Categories */}}
-      {{ with (.GetTerms "categories") }} —
+      {{ with (.GetTerms "categories") }} ·
         {{ range . }}
           <a class="categories" href="{{ .RelPermalink }}" alt="{{ .LinkTitle }}">
             {{ .LinkTitle }}

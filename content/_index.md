@@ -2,7 +2,7 @@
 title: "Software Developer"
 draft: false
 ---
-I'm Kevin Foster, a software developer based in Wallasey, Merseyside, with 20+ years of experience building and running web platforms — from e-commerce and CRM systems to survey software used at scale. I work mainly in TypeScript, Node.js and React, with hands-on Docker and Kubernetes experience.
+I'm Kevin Foster, a software developer based in Wallasey, Merseyside, with 20+ years of experience building and running web platforms, from e-commerce and CRM systems to survey software used at scale. I work mainly in TypeScript, Node.js and React, with hands-on Docker and Kubernetes experience.
 
 I care about maintainable software, proven engineering practice, and the kind of high-trust team culture that lets people do their best work. You can [read more about me](/about), see [what colleagues say](/recommendations), or [get in touch](mailto:kevin.foster.uk@gmail.com).
 

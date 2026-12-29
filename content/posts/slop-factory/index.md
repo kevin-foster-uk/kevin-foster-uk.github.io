@@ -79,9 +79,9 @@ They trust their engineers to improve the process. They see quality as the only 
 
 You have three choices:
 
-1. **Stay and cope** – quietly renaming variables while the factory burns.
-2. **Stay and fight** – exhausting yourself trying to convince people who don't want to learn.
-3. **Leave** – and find a place where engineering actually means something.
+1. **Stay and cope:** quietly renaming variables while the factory burns.
+2. **Stay and fight:** exhausting yourself trying to convince people who don't want to learn.
+3. **Leave:** and find a place where engineering actually means something.
 
 Only one of those leads to growth. Only one protects your skills, your sanity, and your future.
 
