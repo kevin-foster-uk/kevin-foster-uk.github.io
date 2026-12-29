@@ -83,4 +83,4 @@ The point isn't to condemn every imperfect workplace or to declare war on manage
 
 Slop factories will always exist, and they will always be common. But that doesn't mean you have to work in one.
 
-If you've made a fair case and nothing changes, it's okay to move on. How you leave is your call, and you don't owe a workplace that treated you badly a gracious exit.
+If you've made a fair case and nothing changes, it's okay to move on. How you leave is your call, and you should make that decision with your own interests in mind.
