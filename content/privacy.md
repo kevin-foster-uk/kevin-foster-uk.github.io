@@ -47,4 +47,4 @@ To exercise any of these rights, contact kevin.foster.uk@gmail.com.
 
 No other analytics, advertising, or tracking services are used on this site.
 
-*Last updated: {{ now.Format "2 January 2006" }}*
+*Last updated: {{< now >}}*
