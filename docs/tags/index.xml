@@ -7,8 +7,36 @@
     <generator>Hugo</generator>
     <language>en-GB</language>
     <copyright>{year}</copyright>
-    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:00:00 +0000</lastBuildDate>
     <atom:link href="https://www.kevfoster.co.uk/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Code Review</title>
+      <link>https://www.kevfoster.co.uk/tags/code-review/</link>
+      <pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+      <guid>https://www.kevfoster.co.uk/tags/code-review/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Company Culture</title>
+      <link>https://www.kevfoster.co.uk/tags/company-culture/</link>
+      <pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+      <guid>https://www.kevfoster.co.uk/tags/company-culture/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Software Dev</title>
+      <link>https://www.kevfoster.co.uk/tags/software-dev/</link>
+      <pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+      <guid>https://www.kevfoster.co.uk/tags/software-dev/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Teams</title>
+      <link>https://www.kevfoster.co.uk/tags/teams/</link>
+      <pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+      <guid>https://www.kevfoster.co.uk/tags/teams/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Legacy Code</title>
       <link>https://www.kevfoster.co.uk/tags/legacy-code/</link>
@@ -38,13 +66,6 @@
       <description></description>
     </item>
     <item>
-      <title>Software Dev</title>
-      <link>https://www.kevfoster.co.uk/tags/software-dev/</link>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
-      <guid>https://www.kevfoster.co.uk/tags/software-dev/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Nginx</title>
       <link>https://www.kevfoster.co.uk/tags/nginx/</link>
       <pubDate>Tue, 10 Nov 2026 07:00:00 +0000</pubDate>
@@ -63,13 +84,6 @@
       <link>https://www.kevfoster.co.uk/tags/spa/</link>
       <pubDate>Tue, 10 Nov 2026 07:00:00 +0000</pubDate>
       <guid>https://www.kevfoster.co.uk/tags/spa/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Company Culture</title>
-      <link>https://www.kevfoster.co.uk/tags/company-culture/</link>
-      <pubDate>Sat, 16 May 2026 06:00:00 +0000</pubDate>
-      <guid>https://www.kevfoster.co.uk/tags/company-culture/</guid>
       <description></description>
     </item>
     <item>
@@ -112,13 +126,6 @@
       <link>https://www.kevfoster.co.uk/tags/autism/</link>
       <pubDate>Wed, 10 Sep 2025 11:43:00 +0000</pubDate>
       <guid>https://www.kevfoster.co.uk/tags/autism/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Teams</title>
-      <link>https://www.kevfoster.co.uk/tags/teams/</link>
-      <pubDate>Tue, 09 Sep 2025 18:22:00 +0000</pubDate>
-      <guid>https://www.kevfoster.co.uk/tags/teams/</guid>
       <description></description>
     </item>
     <item>

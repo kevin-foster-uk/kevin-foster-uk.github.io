@@ -3,7 +3,40 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.kevfoster.co.uk/categories/</loc>
-    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/tags/code-review/</loc>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/tags/company-culture/</loc>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/categories/company-culture/</loc>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/posts/</loc>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/posts/review-is-for-input-not-permission/</loc>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/tags/software-dev/</loc>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/categories/software-dev/</loc>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/</loc>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/tags/</loc>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/tags/teams/</loc>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.kevfoster.co.uk/categories/teams/</loc>
+    <lastmod>2027-01-01T07:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/tags/legacy-code/</loc>
     <lastmod>2026-12-29T09:00:00+00:00</lastmod>
@@ -14,28 +47,10 @@
     <loc>https://www.kevfoster.co.uk/categories/php/</loc>
     <lastmod>2026-12-29T09:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://www.kevfoster.co.uk/posts/</loc>
-    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://www.kevfoster.co.uk/tags/refactoring/</loc>
     <lastmod>2026-12-29T09:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/tags/rest-api/</loc>
-    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kevfoster.co.uk/tags/software-dev/</loc>
-    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kevfoster.co.uk/categories/software-dev/</loc>
-    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kevfoster.co.uk/</loc>
-    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kevfoster.co.uk/tags/</loc>
-    <lastmod>2026-12-29T09:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kevfoster.co.uk/categories/teams/</loc>
     <lastmod>2026-12-29T09:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/posts/rest-api-seam/</loc>
@@ -58,12 +73,6 @@
   </url><url>
     <loc>https://www.kevfoster.co.uk/posts/squeeze-once_serve-forever/</loc>
     <lastmod>2026-11-10T07:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kevfoster.co.uk/tags/company-culture/</loc>
-    <lastmod>2026-05-16T06:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kevfoster.co.uk/categories/company-culture/</loc>
-    <lastmod>2026-05-16T06:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/tags/hacking/</loc>
     <lastmod>2026-05-16T06:00:00+00:00</lastmod>
@@ -117,9 +126,6 @@
     <lastmod>2025-09-10T11:43:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/posts/team-structure-mars/</loc>
-    <lastmod>2025-09-09T18:22:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kevfoster.co.uk/tags/teams/</loc>
     <lastmod>2025-09-09T18:22:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kevfoster.co.uk/posts/software-teams-that-thrive/</loc>
