@@ -13,6 +13,26 @@ const TITLE_MAX_WIDTH = WIDTH - MARGIN * 2;
 const FONT_DIR = path.join(ROOT, 'themes', 'enchanted-lowkey', 'static', 'fonts');
 
 const ACCENTS = ['#F59E0B', '#38BDF8', '#34D399', '#A78BFA', '#FB7185', '#FB923C'];
+const BACKGROUND_EXTENSIONS = [
+  ['png', 'image/png'],
+  ['jpg', 'image/jpeg'],
+  ['jpeg', 'image/jpeg'],
+  ['webp', 'image/webp'],
+];
+
+function findBackground(post) {
+  for (const [extension] of BACKGROUND_EXTENSIONS) {
+    const candidate = path.join(post.dir, `background.${extension}`);
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+function imageMime(filePath) {
+  const extension = path.extname(filePath).toLowerCase().replace(/^\./, '');
+  const match = BACKGROUND_EXTENSIONS.find(([ext]) => ext === extension);
+  return match ? match[1] : null;
+}
 
 function escapeXml(value) {
   return String(value)
@@ -88,7 +108,7 @@ function truncate(value, limit) {
   return `${value.slice(0, limit - 1).trimEnd()}…`;
 }
 
-function buildSvg(post, accent) {
+function buildSvg(post, accent, background = null) {
   const { size, lines } = fitTitle(post.title);
   const lineHeight = Math.round(size * 1.12);
   const lastBaseline = 606;
@@ -105,8 +125,22 @@ function buildSvg(post, accent) {
   const dateText = formatDate(post.date);
   const domain = post.baseUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
-  <defs>
+  let backdrop;
+  if (background) {
+    const mime = imageMime(background);
+    const data = fs.readFileSync(background).toString('base64');
+    backdrop = `<defs>
+    <linearGradient id="scrim" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#050A14" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#050A14" stop-opacity="0.58"/>
+      <stop offset="1" stop-color="#050A14" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <image href="data:${mime};base64,${data}" x="0" y="0" width="${WIDTH}" height="${HEIGHT}" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="#0B1220" fill-opacity="0.18"/>
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#scrim)"/>`;
+  } else {
+    backdrop = `<defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0B1220"/>
       <stop offset="1" stop-color="#111827"/>
@@ -130,7 +164,11 @@ function buildSvg(post, accent) {
     <circle cx="1270" cy="100" r="230" stroke-width="2"/>
     <circle cx="1270" cy="100" r="320" stroke-width="1.5"/>
     <circle cx="1270" cy="100" r="410" stroke-width="1"/>
-  </g>
+  </g>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
+  ${backdrop}
 
   <rect x="${MARGIN}" y="78" width="42" height="6" rx="3" fill="${accent}"/>
   <text x="${MARGIN}" y="128" font-family="Inter, sans-serif" font-weight="600" font-size="21" letter-spacing="3.2" fill="#E5E7EB" fill-opacity="0.8">KEVIN FOSTER</text>
@@ -138,9 +176,9 @@ function buildSvg(post, accent) {
 
   ${titleLines}
 
-  <line x1="${MARGIN}" y1="660" x2="${WIDTH - MARGIN}" y2="660" stroke="#F9FAFB" stroke-opacity="0.18" stroke-width="1.5"/>
-  <text x="${MARGIN}" y="716" font-family="Inter, sans-serif" font-weight="500" font-size="22" fill="#E5E7EB" fill-opacity="0.72">${escapeXml(domain)}</text>
-  <text x="${WIDTH - MARGIN}" y="716" text-anchor="end" font-family="Inter, sans-serif" font-weight="500" font-size="22" fill="#E5E7EB" fill-opacity="0.72">${escapeXml(dateText)}</text>
+  <line x1="${MARGIN}" y1="660" x2="${WIDTH - MARGIN}" y2="660" stroke="#F9FAFB" stroke-opacity="0.25" stroke-width="1.5"/>
+  <text x="${MARGIN}" y="716" font-family="Inter, sans-serif" font-weight="500" font-size="22" fill="#E5E7EB" fill-opacity="0.8">${escapeXml(domain)}</text>
+  <text x="${WIDTH - MARGIN}" y="716" text-anchor="end" font-family="Inter, sans-serif" font-weight="500" font-size="22" fill="#E5E7EB" fill-opacity="0.8">${escapeXml(dateText)}</text>
 </svg>`;
 }
 
@@ -182,16 +220,21 @@ async function main() {
     console.log(`Usage: npm run covers -- [options]
 
 Generates a 1400x788 typographic cover at cover.png in each post bundle.
+To place the typography over your own image, save it as background.png,
+background.jpg, background.jpeg or background.webp in the post folder, or
+pass --background with a path.
 
 Options:
   --force              Regenerate covers that already exist
   --slug <slug>        Only process the given slug (comma-separated or repeated)
+  --background <file>  Use this image behind the typography (single post only)
 `);
     return;
   }
 
   const force = args.includes('--force');
   const slugFilters = parseFlagValue(args, '--slug');
+  const backgroundArg = parseFlagValue(args, '--background')[0];
   let posts = discoverPosts();
 
   if (slugFilters.length) {
@@ -202,21 +245,43 @@ Options:
     posts = posts.filter((post) => slugFilters.includes(post.slug));
   }
 
+  let cliBackground = null;
+  if (backgroundArg) {
+    if (posts.length !== 1) {
+      throw new Error('--background needs exactly one post; combine it with --slug');
+    }
+    cliBackground = path.resolve(process.cwd(), backgroundArg);
+    if (!fs.existsSync(cliBackground)) {
+      throw new Error(`Background image not found: ${backgroundArg}`);
+    }
+    if (!imageMime(cliBackground)) {
+      throw new Error(`Unsupported background image type: ${backgroundArg}`);
+    }
+  }
+
   let generated = 0;
   let skipped = 0;
   const { tempDir, fontFiles } = await prepareFonts();
 
   try {
     for (const post of posts) {
-      if (!force && fs.existsSync(post.coverPath)) {
+      const background = cliBackground || findBackground(post);
+      const coverExists = fs.existsSync(post.coverPath);
+      const backgroundIsNewer =
+        coverExists &&
+        background &&
+        fs.statSync(background).mtimeMs > fs.statSync(post.coverPath).mtimeMs;
+
+      if (!force && coverExists && !backgroundIsNewer) {
         skipped += 1;
         continue;
       }
-      const svg = buildSvg(post, accentFor(post.slug));
+      const svg = buildSvg(post, accentFor(post.slug), background);
       const png = renderPng(svg, fontFiles);
       fs.mkdirSync(path.dirname(post.coverPath), { recursive: true });
       fs.writeFileSync(post.coverPath, png);
-      console.log(`wrote ${path.relative(ROOT, post.coverPath)}`);
+      const suffix = background ? ` (background: ${path.relative(ROOT, background)})` : '';
+      console.log(`wrote ${path.relative(ROOT, post.coverPath)}${suffix}`);
       generated += 1;
     }
   } finally {

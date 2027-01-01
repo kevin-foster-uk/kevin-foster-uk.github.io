@@ -25,6 +25,28 @@ The generator uses the title, category, date and site URL from the post front
 matter, plus the Inter fonts already in the theme. Commit the PNG files with the
 post so they stay available.
 
+### Typography over your own image
+
+To put the typography over a background image, save it in the post folder as
+`background.png`, `background.jpg`, `background.jpeg` or `background.webp`, then
+regenerate that post's cover:
+
+```bash
+npm run covers -- --slug slop-factory
+```
+
+If the background image is newer than the existing `cover.png`, the script
+regenerates automatically. Add `--force` if needed. You can also point at an
+image elsewhere:
+
+```bash
+npm run covers -- --slug slop-factory --background path/to/image.jpg --force
+```
+
+The image is cropped to fill 1400x788, and a dark gradient scrim is placed over
+the left and bottom so the title stays readable. Supported inputs are PNG, JPEG
+and WebP.
+
 ## Importing posts
 
 See which posts still need importing:

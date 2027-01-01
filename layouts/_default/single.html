@@ -21,6 +21,34 @@
     </div>
   </header>
 
+  {{- if eq .Section "posts" -}}
+    {{- $coverSrc := "" -}}
+    {{- $coverWidth := 1400 -}}
+    {{- $coverHeight := 788 -}}
+    {{- with .Resources.GetMatch "cover.png" -}}
+      {{- $coverSrc = .RelPermalink -}}
+      {{- $coverWidth = .Width -}}
+      {{- $coverHeight = .Height -}}
+    {{- else -}}
+      {{- $fallbackPath := printf "posts/%s/cover.png" (path.Base (strings.TrimSuffix "/" .File.Dir)) -}}
+      {{- if fileExists (printf "content/%s" $fallbackPath) -}}
+        {{- $coverSrc = $fallbackPath | relURL -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $coverSrc }}
+    <div class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800">
+      <img
+        src="{{ . }}"
+        alt="{{ $.Title }} cover image"
+        width="{{ $coverWidth }}"
+        height="{{ $coverHeight }}"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+    {{- end -}}
+  {{- end }}
+
   {{ partial "single/table-of-contents" . }}
 
   <section>{{ .Content | emojify }}</section>
