@@ -1,3 +1,4 @@
 .env
 .env.build
+.medium-import-state.json
 node_modules
